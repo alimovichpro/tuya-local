@@ -1,0 +1,135 @@
+name: Floor and radiator thermostat
+products:
+  - id: qmpaanezwhxf2bpz
+    model: Floor heating & radiator 2 in 1
+entities:
+  - entity: climate
+    name: Room
+    translation_key: thermostat
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            value: heat
+      - id: 2
+        type: string
+        name: preset_mode
+        mapping:
+          - dps_val: manual
+            value: manual
+          - dps_val: auto
+            value: program
+      - id: 101
+        type: string
+        name: hvac_action
+        mapping:
+          - dps_val: At_work
+            value: heating
+          - dps_val: Stop
+            value: idle
+      - id: 103
+        type: integer
+        name: temperature
+        unit: C
+        range:
+          min: 5
+          max: 35
+      - id: 104
+        type: integer
+        name: current_temperature
+  - entity: climate
+    name: Floor
+    translation_key: thermostat
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            value: heat
+      - id: 43
+        type: string
+        name: preset_mode
+        mapping:
+          - dps_val: manual
+            value: manual
+          - dps_val: auto
+            value: program
+      - id: 102
+        type: string
+        name: hvac_action
+        mapping:
+          - dps_val: At_work
+            value: heating
+          - dps_val: Stop
+            value: idle
+      - id: 105
+        type: integer
+        name: temperature
+        unit: C
+        range:
+          min: 5
+          max: 45
+      - id: 109
+        type: integer
+        name: current_temperature
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 104
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: sensor
+    name: Floor temperature
+    class: temperature
+    dps:
+      - id: 109
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 40
+        type: boolean
+        name: lock
+  - entity: number
+    name: Display brightness
+    category: config
+    icon: "mdi:brightness-6"
+    dps:
+      - id: 106
+        type: integer
+        name: value
+        range:
+          min: 0
+          max: 10
+  - entity: number
+    name: Backlight timeout
+    category: config
+    icon: "mdi:timer-outline"
+    dps:
+      - id: 108
+        type: integer
+        name: value
+        range:
+          min: 1
+          max: 60
+  - entity: sensor
+    name: Standby backlight
+    category: diagnostic
+    icon: "mdi:brightness-4"
+    dps:
+      - id: 107
+        type: string
+        name: sensor
